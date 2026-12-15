@@ -1,23 +1,22 @@
-
 from collections import deque
 
-class Solution:
-    def nodeLevel(self, adj, x):
-        n = len(adj)
-        visited = [False] * n
+ class Solution:
+     def nodeLevel(self, adj, x):
+         V = len(adj)
 
-        q = deque([(0, 0)])
-        visited[0] = True
+         visited = [False] * V
+         q = deque([(0, 0)])
+         visited[0] = True
 
-        while q:
-            node, level = q.popleft()
+         while q:
+             node, level = q.popleft()
 
-            if node == x:
-                return level
+             if node == x:
+                 return level
 
-            for neighbour in adj[node]:
-                if not visited[neighbour]:
-                    visited[neighbour] = True
-                    q.append((neighbour, level + 1))
+             for neighbour in adj[node]:
+                 if not visited[neighbour]:
+                     visited[neighbour] = True
+                     q.append((neighbour, level + 1))
 
-        return -1
+         return -1
