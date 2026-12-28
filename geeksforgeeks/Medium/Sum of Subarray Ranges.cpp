@@ -1,26 +1,38 @@
+Sum of Subarray Ranges
+Difficulty: MediumAccuracy: 75.99%Submissions: 5K+Points: 4
+Given an integer array arr[], find the sum of the ranges of all possible non-empty subarrays.
 
-class Solution:
-    def subarrayRanges(self, arr):
-        n = len(arr)
+The range of a subarray is defined as the difference between its maximum and minimum elements (i.e., maximum - minimum).
 
-        def get_sum(is_max):
-            stack = []
-            total = 0
+Note: The sum of all subarray ranges is guaranteed to fit in a 32-bit signed integer.
 
-            for i in range(n + 1):
-                while stack and (
-                    i == n or
-                    (arr[stack[-1]] < arr[i] if is_max
-                     else arr[stack[-1]] > arr[i])
-                ):
-                    mid = stack.pop()
-                    left = stack[-1] if stack else -1
-                    right = i
+Examples:
 
-                    total += arr[mid] * (mid - left) * (right - mid)
+Input: arr[] = [1, 2, 3]
+Output: 4
+Explanation: All possible non-empty subarrays and their corresponding ranges are:
+[1] -> 1 - 1 = 0
+[2] -> 2 - 2 = 0
+[3] -> 3 - 3 = 0
+[1, 2] -> 2 - 1 = 1
+[2, 3] -> 3 - 2 = 1
+[1, 2, 3] -> 3 - 1 = 2
+Therefore, the sum of all subarray ranges is 0 + 0 + 0 + 1 + 1 + 2 = 4.
+Input: arr[] = [-32, 0, -2, 72]
+Output: 318
+Explanation: All possible non-empty subarrays and their corresponding ranges are:
+[-32] -> -32 - (-32) = 0
+[0] -> 0 - 0 = 0
+[-2] -> -2 - (-2) = 0
+[72] -> 72 - 72 = 0
+[-32, 0] -> 0 - (-32) = 32
+[0, -2] -> 0 - (-2) = 2
+[-2, 72] -> 72 - (-2) = 74
+[-32, 0, -2] -> 0 - (-32) = 32
+[0, -2, 72] -> 72 - (-2) = 74
+[-32, 0, -2, 72] -> 72 - (-32) = 104
+Therefore, the sum of all subarray ranges is 0 + 0 + 0 + 0 + 32 + 2 + 74 + 32 + 74 + 104 = 318.
+Constraints:
 
-                stack.append(i)
-
-            return total
-
-        return get_sum(True) - get_sum(False)
+1 ≤ arr.size() ≤ 105
+-103 ≤ arr[i] ≤ 103
